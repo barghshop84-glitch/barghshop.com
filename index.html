@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>barghshop | فروشگاه تجهیزات برق</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'IRANSans', Tahoma, sans-serif; }
+        body { background: #f0f4f8; color: #1a2a3a; }
+        /* Header */
+        .header { background: linear-gradient(135deg, #0a2a44, #1565c0); color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .header .logo h1 { font-size: 28px; }
+        .header .logo span { font-size: 14px; opacity: 0.8; }
+        .header .contact { text-align: left; }
+        .header .contact .phone { font-size: 20px; font-weight: bold; direction: ltr; display: inline-block; }
+        .header .contact .phone a { color: #ffd54f; text-decoration: none; }
+        /* Nav */
+        .nav { background: #0d47a1; display: flex; justify-content: center; flex-wrap: wrap; padding: 10px 0; }
+        .nav a { color: white; text-decoration: none; padding: 10px 25px; font-size: 15px; transition: 0.3s; border-radius: 5px; margin: 2px; }
+        .nav a:hover, .nav a.active { background: #1565c0; }
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #0d47a1, #1976d2); color: white; text-align: center; padding: 60px 20px; }
+        .hero h2 { font-size: 36px; margin-bottom: 15px; }
+        .hero p { font-size: 18px; max-width: 700px; margin: auto; line-height: 1.8; }
+        /* Section */
+        .section { padding: 50px 20px; max-width: 1200px; margin: auto; }
+        .section-title { font-size: 28px; color: #0a2a44; margin-bottom: 30px; text-align: center; border-bottom: 3px solid #1565c0; display: inline-block; padding-bottom: 10px; width: 100%; }
+        /* Products */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .product-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; transition: 0.3s; border: 1px solid #e3f2fd; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(13,71,161,0.2); }
+        .product-card .product-img { width: 100%; height: 180px; background: #e3f2fd; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #1565c0; font-size: 14px; margin-bottom: 15px; overflow: hidden; }
+        .product-card .product-img img { width: 100%; height: 100%; object-fit: contain; }
+        .product-card h3 { font-size: 16px; color: #0a2a44; margin-bottom: 8px; }
+        .product-card .brand { font-size: 13px; color: #666; margin-bottom: 5px; }
+        .product-card .price { font-size: 18px; color: #1565c0; font-weight: bold; margin: 10px 0; }
+        .product-card .price .currency { font-size: 14px; }
+        .product-card .desc { font-size: 13px; color: #555; margin-bottom: 12px; }
+        /* About */
+        .about-content { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .about-content p { font-size: 16px; line-height: 2; margin-bottom: 15px; color: #333; }
+        /* Services */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .service-item { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-right: 4px solid #1565c0; }
+        .service-item h3 { color: #0a2a44; margin-bottom: 10px; font-size: 18px; }
+        .service-item p { color: #555; line-height: 1.8; font-size: 14px; }
+        /* Articles */
+        .article-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .article-item { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .article-item h3 { color: #0a2a44; margin-bottom: 10px; font-size: 17px; }
+        .article-item p { color: #555; line-height: 1.8; font-size: 14px; margin-bottom: 10px; }
+        .article-item .date { font-size: 12px; color: #999; }
+        /* Contact */
+        .contact-info { background: linear-gradient(135deg, #0a2a44, #1565c0); color: white; border-radius: 12px; padding: 40px; text-align: center; }
+        .contact-info .phone-big { font-size: 32px; font-weight: bold; direction: ltr; margin: 20px 0; }
+        .contact-info .phone-big a { color: #ffd54f; text-decoration: none; }
+        .contact-info p { font-size: 16px; margin: 8px 0; }
+        /* Footer */
+        .footer { background: #0a2a44; color: white; text-align: center; padding: 30px 20px; margin-top: 40px; }
+        .footer p { font-size: 14px; opacity: 0.8; }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header { flex-direction: column; text-align: center; padding: 15px; }
+            .header .contact { text-align: center; margin-top: 10px; }
+            .hero h2 { font-size: 26px; }
+            .nav a { padding: 8px 12px; font-size: 13px; }
+        }
+        /* Editable notice */
+        .edit-note { background: #fff3cd; color: #856404; text-align: center; padding: 12px; font-size: 14px; border-bottom: 2px solid #ffc107; }
+        .edit-note strong { color: #0a2a44; }
+        /* Add image button placeholder */
+        .img-placeholder { width: 100%; height: 180px; background: #e3f2fd; display: flex; align-items: center; justify-content: center; color: #1565c0; font-size: 14px; border-radius: 8px; margin-bottom: 15px; cursor: pointer; border: 2px dashed #90caf9; }
+        .img-placeholder:hover { background: #bbdefb; }
+        .no-image-text { color: #999; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<div class="edit-note">
+    ⚡ <strong>راهنمای ویرایش:</strong> برای تغییر هر بخش از سایت، کافی است به من پیام بدی تا فایل جدید رو برات آماده کنم. قیمت‌ها، شماره، برندها و توضیحات همه قابل تغییر هستند.
+</div>
+
+<!-- Header -->
+<div class="header">
+    <div class="logo">
+        <h1>⚡ barghshop</h1>
+        <span>فروشگاه تخصصی تجهیزات برق</span>
+    </div>
+    <div class="contact">
+        <div>📞 با ما تماس بگیرید</div>
+        <div class="phone"><a href="tel:09101368860">۰۹۱۰۱۳۶۸۸۶۰</a></div>
+        <div style="font-size:13px; opacity:0.8;">📌 تهران، لاله زار</div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+    <a href="#" class="active">خانه</a>
+    <a href="#products">محصولات</a>
+    <a href="#services">خدمات</a>
+    <a href="#about">درباره ما</a>
+    <a href="#articles">مقالات</a>
+    <a href="#contact">تماس با ما</a>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+    <h2>🔌 barghshop | فروشگاه تخصصی تجهیزات برق</h2>
+    <p>تأمین کننده انواع تجهیزات برق صنعتی و ساختمانی در قلب بازار لاله‌زار تهران. کیفیت، ضمانت، قیمت مناسب و ارسال سریع به سراسر کشور. با ما در تماس باشید.</p>
+</div>
+
+<!-- About -->
+<div class="section" id="about">
+    <div class="section-title">درباره barghshop</div>
+    <div class="about-content">
+        <p><strong>barghshop</strong> با سال‌ها تجربه در بازار لاله‌زار تهران، یکی از معتبرترین تأمین‌کنندگان تجهیزات برق صنعتی، ساختمانی و تابلو برق می‌باشد.</p>
+        <p>ما مفتخریم که با ارائه محصولات اورجینال از برندهای معتبر داخلی و خارجی، همراه با بهترین قیمت و ضمانت اصالت کالا، رضایت شما مشتریان گرامی را جلب نماییم.</p>
+        <p><strong>اعتماد شما، سرمایه ماست.</strong></p>
+    </div>
+</div>
+
+<!-- Products -->
+<div class="section" id="products">
+    <div class="section-title">🔧 محصولات ما</div>
+    <p style="text-align:center; margin-bottom:30px; color:#666;">برای مشاهده قیمت و اطلاعات بیشتر تماس بگیرید</p>
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="img-placeholder" onclick="alert('برای اضافه کردن عکس لوگوی خودت، کافیه بهم بگی تا واست بذارم')">
+                <span class="no-image-text">➕ عکس محصول</span>
+            </div>
+            <h3>کلید مینیاتوری</h3>
+            <div class="brand">برند: اشنایدر / هیوندای / پارس فانال</div>
+            <div class="price"><span class="currency">تماس بگیرید</span></div>
+            <div class="desc">تک پل، دو پل، سه پل - منحنی B, C, D - در آمپرهای مختلف</div>
+        </div>
+        <div class="product-card">
+            <div class="img-placeholder"><span class="no-image-text">➕ عکس محصول</span></div>
+            <h3>کلید اتوماتیک (کمپکت)</h3>
+            <div class="brand">برند: اشنایدر / ال اس / هیوندای</div>
+            <div class="price"><span class="currency">تماس بگیرید</span></div>
+            <div class="desc">فیکس و تنظیمی - ۱۶ تا ۶۳۰ آمپر - مناسب تابلو برق</div>
+        </div>
+        <div class="product-card">
+            <div class="img-placeholder"><span class="no-image-text">➕ عکس محصول</span></div>
+            <h3>کنتاکتور</h3>
+            <div class="brand">برند: اشنایدر / ال اس / پارس فانال</div>
+            <div class="price"><span class="currency">تماس بگیرید</span></div>
+            <div class="desc">۹ تا ۶۵۰ آمپر - AC1 و AC3</div>
+        </div>
+        <div class="product-card">
+            <div class="img-placeholder"><span class="no-image-text">➕ عکس محصول</span></div>
+            <h3>ترمینال توزیع و باسبار</h3>
+            <div class="brand">برند: فونیکس / ویدمولر / ایرانی</div>
+            <div class="price"><span class="currency">تماس بگیرید</span></div>
+            <div class="desc">ترمینال ریلی، ترمینال توزیع، باسبار مسی و شینه فانتزی</div>
+        </div>
+        <div class="product-card">
+            <div class="img-placeholder"><span class="no-image-text">➕ عکس محصول</span></div>
+            <h3>شمش مسی و شینه فانتزی</h3>
+            <div class="brand">برند: مس کاتد ۹۹.۹٪</div>
+            <div class="price"><span class="currency">تماس بگیرید</span></div>
+            <div class="desc">شمش مسی ۸، ۱۰، ۱۲ میلیمتری - شینه فانتزی انواع رنگ</div>
+        </div>
+        <div class="product-card">
+            <div class="img-placeholder"><span class="no-image-text">➕ عکس محصول</span></div>
+            <h3>سرسیم و کانکتور</h3>
+            <div class="brand">برند: انواع برندها</div>
+            <div class="price"><span class="currency">تماس بگیرید</span></div>
+            <div class="desc">سرسیم دو شاخ، حلقوی، فنری، کانکتور انواع سایز</div>
+        </div>
+        <div class="product-card">
+            <div class="img-placeholder"><span class="no-image-text">➕ عکس محصول</span></div>
+            <h3>محافظ جان و ولتاژ</h3>
+            <div class="brand">برند: اشنایدر / هیوندای / ایرانی</div>
+            <div class="price"><span class="currency">تماس بگیرید</span></div>
+            <div class="desc">محافظ جان ۲ و ۴ پل - محافظ ولتاژ تک فاز و سه فاز</div>
+        </div>
+        <div class="product-card">
+            <div class="img-placeholder"><span class="no-image-text">➕ عکس محصول</span></div>
+            <h3>کلید فرمان و قارچی</h3>
+            <div class="brand">برند: اشنایدر / ال اس / پارس فانال</div>
+            <div class="price"><span class="currency">تماس بگیرید</span></div>
+            <div class="desc">استارت، استپ، یکطرفه، دو طرفه، قارچی، کلید حرارتی و بی‌متا</div>
+        </div>
+    </div>
+</div>
+
+<!-- Services -->
+<div class="section" id="services">
+    <div class="section-title">🛠 خدمات ما</div>
+    <div class="services-grid">
+        <div class="service-item">
+            <h3>⚡ فروش انواع تجهیزات برق صنعتی</h3>
+            <p>کلید مینیاتوری، کلید اتوماتیک، کنتاکتور، رله، محافظ و ... از برندهای معتبر</p>
+        </div>
+        <div class="service-item">
+            <h3>🔧 تأمین تجهیزات تابلو برق</h3>
+            <p>باسبار، شمش مسی، شینه فانتزی، ترمینال توزیع و ریلی، کانکتور و سرسیم</p>
+        </div>
+        <div class="service-item">
+            <h3>📦 ارسال به سراسر کشور</h3>
+            <p>ارسال سریع و مطمئن تمامی محصولات به تمامی شهرهای ایران</p>
+        </div>
+        <div class="service-item">
+            <h3>✅ ضمانت اصالت و کیفیت</h3>
+            <p>تمام محصولات با ضمانت اصالت کالا و بهترین قیمت بازار عرضه می‌شوند</p>
+        </div>
+        <div class="service-item">
+            <h3>📞 مشاوره تخصصی رایگان</h3>
+            <p>مشاوره رایگان برای انتخاب بهترین تجهیزات متناسب با نیاز شما</p>
+        </div>
+        <div class="service-item">
+            <h3>🏪 حضور در لاله‌زار</h3>
+            <p>مستقر در مرکز بازار برق تهران (لاله‌زار)، دسترسی مستقیم به تمامی برندها</p>
+        </div>
+    </div>
+</div>
+
+<!-- Articles -->
+<div class="section" id="articles">
+    <div class="section-title">📝 مقالات تخصصی</div>
+    <div class="article-list">
+        <div class="article-item">
+            <h3>راهنمای انتخاب کلید مینیاتوری مناسب</h3>
+            <p>در این مقاله با انواع کلید مینیاتوری، منحنی‌های B, C, D و کاربرد هرکدام آشنا می‌شوید.</p>
+            <div class="date">📅 ۱۴۰۵/۰۵/۰۱</div>
+        </div>
+        <div class="article-item">
+            <h3>تفاوت کلید اتوماتیک فیکس و تنظیمی</h3>
+            <p>کلید اتوماتیک فیکس و تنظیمی چه تفاوت‌هایی دارند و هرکدام در چه مواردی استفاده می‌شوند؟</p>
+            <div class="date">📅 ۱۴۰۵/۰۴/۲۵</div>
+        </div>
+        <div class="article-item">
+            <h3>راهنمای خرید کنتاکتور مناسب</h3>
+            <p>نکات مهم در انتخاب کنتاکتور بر اساس جریان، ولتاژ و کاربرد مورد نظر.</p>
+            <div class="date">📅 ۱۴۰۵/۰۴/۱۸</div>
+        </div>
+    </div>
+</div>
+
+<!-- Contact -->
+<div class="section" id="contact">
+    <div class="section-title">📞 تماس با ما</div>
+    <div class="contact-info">
+        <p style="font-size:18px;">برای سفارش و مشاوره با ما در تماس باشید</p>
+        <div class="phone-big"><a href="tel:09101368860">۰۹۱۰۱۳۶۸۸۶۰</a></div>
+        <p>📍 تهران، بازار لاله‌زار</p>
+        <p style="margin-top:5px;">شنبه تا پنجشنبه: ۹ صبح تا ۱۸</p>
+        <p style="font-size:14px; opacity:0.8; margin-top:20px;">برای اطلاع از جدیدترین قیمت‌ها و موجودی، تماس بگیرید یا پیام دهید</p>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <p>⚡ barghshop | فروشگاه تخصصی تجهیزات برق</p>
+    <p>📞 ۰۹۱۰۱۳۶۸۸۶۰ | 📍 تهران، لاله‌زار</p>
+    <p style="margin-top:10px; font-size:12px; opacity:0.6;">© ۱۴۰۵ - تمامی حقوق محفوظ است</p>
+</div>
+
+</body>
+</html>
